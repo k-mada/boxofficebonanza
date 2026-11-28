@@ -1,0 +1,16 @@
+{
+  "name": "boxofficebonanza-build",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "One-shot build pipeline for Box Office Bonanza (not shipped).",
+  "scripts": {
+    "scrape": "node scrape-mojo.mjs",
+    "enrich": "node enrich-tmdb.mjs",
+    "build": "node build-dataset.mjs",
+    "all": "npm run scrape && npm run enrich && npm run build"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0"
+  }
+}

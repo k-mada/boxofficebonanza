@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Box Office Bonanza</title>
+  <meta name="description" content="Guess the top 5 grossing movies of a weekend. 60 seconds a slot, hints along the way, three strikes and you're out." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- =============== MENU =============== -->
+  <section id="menu" class="screen active">
+    <div class="marquee">
+      <div class="bulbs" aria-hidden="true"></div>
+      <h1 class="title">
+        <span class="title-line">Box Office</span>
+        <span class="title-line accent">Bonanza</span>
+      </h1>
+      <div class="bulbs bottom" aria-hidden="true"></div>
+    </div>
+    <p class="tagline">Name the top 5 grossing movies of a random American box office weekend.</p>
+    <div class="rules-grid">
+      <div class="rule">
+        <div class="rule-icon">⏱</div>
+        <div class="rule-text"><b>60 seconds</b> per slot. Points = seconds remaining × 2.</div>
+      </div>
+      <div class="rule">
+        <div class="rule-icon">✕✕✕</div>
+        <div class="rule-text"><b>Three strikes</b> and you're out. A wrong guess or a timeout is a strike.</div>
+      </div>
+      <div class="rule">
+        <div class="rule-icon">💡</div>
+        <div class="rule-text">Hints drop at <b>15s</b> (cast), <b>30s</b> (plot), and <b>50s</b> (tagline).</div>
+      </div>
+    </div>
+    <button id="play-btn" class="big-button" type="button">Play</button>
+    <p class="data-note" id="data-note"></p>
+  </section>
+
+  <!-- =============== GAME =============== -->
+  <section id="game" class="screen">
+    <header class="game-header">
+      <div class="weekend">
+        <div class="weekend-label" id="weekend-label">—</div>
+        <div class="weekend-holiday" id="weekend-holiday" hidden></div>
+      </div>
+      <div class="score-block">
+        <div class="score-label">SCORE</div>
+        <div class="score-number" id="score-number">0</div>
+      </div>
+      <div class="strikes" id="strikes" aria-label="Strikes remaining">
+        <div class="strike-slot"></div>
+        <div class="strike-slot"></div>
+        <div class="strike-slot"></div>
+      </div>
+    </header>
+
+    <ol class="slots" id="slots">
+      <!-- 5 slots inserted by JS -->
+    </ol>
+
+    <div class="input-dock" id="input-dock">
+      <div class="timer">
+        <div class="timer-bar"><div class="timer-fill" id="timer-fill"></div></div>
+        <div class="timer-seconds" id="timer-seconds">60</div>
+      </div>
+      <div class="guess-wrap">
+        <input id="guess-input" type="text" autocomplete="off" spellcheck="false"
+               placeholder="Type a movie title…" />
+        <ul id="suggestions" class="suggestions" hidden></ul>
+      </div>
+      <div class="hint-area" id="hint-area" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- =============== WIN =============== -->
+  <section id="win" class="screen overlay-screen">
+    <div class="win-banner">
+      <div class="reel" aria-hidden="true"></div>
+      <h2>YOU WIN!</h2>
+      <div class="reel flip" aria-hidden="true"></div>
+    </div>
+    <div class="final-score">
+      <div class="final-score-label">Total Score</div>
+      <div class="final-score-number" id="final-score">0</div>
+    </div>
+    <ul class="recap" id="win-recap"></ul>
+    <button class="big-button" id="win-again" type="button">Play Again</button>
+  </section>
+
+  <!-- =============== GAME OVER =============== -->
+  <section id="lose" class="screen overlay-screen">
+    <div class="gameover-banner">
+      <h2>GAME OVER</h2>
+    </div>
+    <div class="final-score">
+      <div class="final-score-label">Final Score</div>
+      <div class="final-score-number" id="final-score-lose">0</div>
+    </div>
+    <div class="missed">
+      <div class="missed-title">You didn't get:</div>
+      <ul class="recap" id="lose-recap"></ul>
+    </div>
+    <button class="big-button" id="lose-again" type="button">Play Again</button>
+  </section>
+
+  <!-- Sparkle template -->
+  <template id="sparkle-template">
+    <div class="sparkle-burst" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span>
+    </div>
+  </template>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>

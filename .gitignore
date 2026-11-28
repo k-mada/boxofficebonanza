@@ -1,0 +1,6 @@
+node_modules/
+scripts/node_modules/
+scripts/raw/
+scripts/data/
+scripts/*.log
+.DS_Store
