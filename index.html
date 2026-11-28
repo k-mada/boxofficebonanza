@@ -11,6 +11,67 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- =============== BACKGROUND DECOR =============== -->
+  <div class="bg-decor" aria-hidden="true">
+    <div class="bg-spotlight"></div>
+    <svg class="bg-film" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="perfs" width="18" height="60" patternUnits="userSpaceOnUse">
+          <rect width="18" height="60" fill="currentColor" opacity="0.9" />
+          <rect x="4" y="8" width="10" height="12" rx="1.5" fill="#000" />
+          <rect x="4" y="40" width="10" height="12" rx="1.5" fill="#000" />
+        </pattern>
+      </defs>
+
+      <!-- Film strip 1: top-left, tilted down-right -->
+      <g transform="translate(-80 140) rotate(-14)" opacity="0.07">
+        <rect width="900" height="60" fill="url(#perfs)" color="#fff" />
+      </g>
+      <!-- Film strip 2: mid-right, tilted up-left -->
+      <g transform="translate(680 480) rotate(8)" opacity="0.06">
+        <rect width="1100" height="60" fill="url(#perfs)" color="#fff" />
+      </g>
+      <!-- Film strip 3: bottom-left, nearly horizontal -->
+      <g transform="translate(-60 820) rotate(-3)" opacity="0.055">
+        <rect width="1500" height="60" fill="url(#perfs)" color="#fff" />
+      </g>
+
+      <!-- Film reel: upper right -->
+      <g transform="translate(1320 180)" opacity="0.05" fill="none" stroke="#fff" stroke-width="2">
+        <circle r="120" />
+        <circle r="110" />
+        <circle r="18" fill="#fff" />
+        <g stroke-width="1.5">
+          <circle r="60" cx="0" cy="-70" />
+          <circle r="60" cx="60" cy="35" />
+          <circle r="60" cx="-60" cy="35" />
+        </g>
+      </g>
+
+      <!-- Film reel: lower left, smaller -->
+      <g transform="translate(140 760)" opacity="0.045" fill="none" stroke="#fff" stroke-width="1.5">
+        <circle r="80" />
+        <circle r="72" />
+        <circle r="12" fill="#fff" />
+        <g stroke-width="1.2">
+          <circle r="40" cx="0" cy="-48" />
+          <circle r="40" cx="42" cy="24" />
+          <circle r="40" cx="-42" cy="24" />
+        </g>
+      </g>
+
+      <!-- Scattered stars (subtle) -->
+      <g fill="#fff" opacity="0.08">
+        <circle cx="420" cy="90" r="1.5" />
+        <circle cx="1080" cy="60" r="1" />
+        <circle cx="980" cy="880" r="1.3" />
+        <circle cx="1490" cy="640" r="1" />
+        <circle cx="260" cy="520" r="1.2" />
+        <circle cx="760" cy="780" r="1" />
+      </g>
+    </svg>
+  </div>
+
   <!-- =============== MENU =============== -->
   <section id="menu" class="screen active">
     <div class="brand">
