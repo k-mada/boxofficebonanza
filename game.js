@@ -1,10 +1,10 @@
 // game.js — Box Office Bonanza
 // Vanilla JS state machine. Loads films.json, runs a round of 5 slots.
 
-const SLOT_DURATION_MS = 60_000;
-const POINTS_PER_SECOND = 2;
+const SLOT_DURATION_MS = 30_000;
+const POINTS_PER_SECOND = 4;
 const TICK_MS = 100;
-const HINT_ELAPSED = { cast: 15_000, plot: 30_000, tagline: 50_000 };
+const HINT_ELAPSED = { cast: 10_000, plot: 20_000, tagline: 25_000 };
 const MAX_SUGGESTIONS = 10;
 
 // ============ STATE ============
@@ -333,15 +333,18 @@ function showHint(kind) {
     else text = 'Hint unavailable — no cast data for this film.';
   } else if (kind === 'plot') {
     let plot = film.plot || '';
-    // Scrub any occurrence of the title (and its words) from the plot.
     plot = scrubTitle(plot, slot.title);
-    if (!plot) plot = 'Hint unavailable — no plot summary for this film.';
+    if (!plot) {
+      // Fall back to year + director if the plot couldn't be cleaned.
+      const yr = film.releaseYear ? `A ${film.releaseYear} release` : 'A film';
+      const dir = film.directors && film.directors[0];
+      plot = dir ? `${yr} directed by ${dir}.` : `${yr}.`;
+    }
     text = plot;
   } else if (kind === 'tagline') {
     let tagline = film.tagline || '';
     tagline = scrubTitle(tagline, slot.title);
     if (!tagline) {
-      // Fall back to a stronger cast hint.
       const stars = (film.starring || []).slice(0, 4).filter(Boolean);
       if (stars.length) tagline = `Starring ${stars.join(', ')}` + (film.directors && film.directors.length ? `, directed by ${film.directors[0]}` : '');
       else tagline = 'Hint unavailable.';
@@ -579,7 +582,7 @@ function renderSuggestions() {
   el.suggestions.hidden = false;
   el.suggestions.innerHTML = state.suggestionsList.map((f, i) => `
     <li data-idx="${i}" class="${i === state.suggestionsActive ? 'active' : ''}">
-      ${escapeHtml(f.title)}${f.year ? `<span class="sug-year">(${f.year})</span>` : ''}
+      ${escapeHtml(f.title)}
     </li>
   `).join('');
   el.suggestions.querySelectorAll('li').forEach(li => {

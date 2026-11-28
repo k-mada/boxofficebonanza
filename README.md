@@ -17,10 +17,10 @@ Then open <http://127.0.0.1:8080/>.
 ## Rules
 
 - Guess movies in order, #1 → #5.
-- 60 seconds per slot. Points = seconds remaining × 2 (max 120 per slot, 600 total).
+- 30 seconds per slot. Points = seconds remaining × 4 (max 120 per slot, 600 total).
 - A wrong guess is a strike. A timeout is a strike.
 - Three strikes = game over.
-- Hints: at 15s elapsed you get a cast hint, at 30s the plot, at 50s the tagline.
+- Hints drop at 10s (cast), 20s (plot), 25s (tagline).
 
 ## Files
 
